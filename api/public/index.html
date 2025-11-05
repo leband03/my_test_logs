@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Observability Playground</title>
+  <link rel="stylesheet" href="./assets/app.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🔭 Observability Playground</div>
+  <nav>
+    <a href="#dash">Дашборд</a>
+    <a href="#todos">Задачи</a>
+    <a href="#load">Нагрузка</a>
+    <a href="#errors">Ошибки</a>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- Дашборд -->
+  <section id="dash" class="card fade-in">
+    <h2>Состояние API</h2>
+    <div class="row">
+      <button id="btnHealth">/api/health</button>
+      <button id="btnMetrics">/metrics (скачать)</button>
+      <button id="btnLatency">Тест латентности ×20</button>
+    </div>
+    <div class="grid-2">
+      <pre id="healthBox" class="panel"></pre>
+      <pre id="latencyBox" class="panel"></pre>
+    </div>
+  </section>
+
+  <!-- Задачи -->
+  <section id="todos" class="card fade-in">
+    <h2>Задачи (todos)</h2>
+    <div class="row">
+      <input id="todoText" placeholder="текст задачи" />
+      <button id="btnAdd">Добавить</button>
+      <button id="btnList">Обновить список</button>
+    </div>
+    <pre id="todosBox" class="panel"></pre>
+  </section>
+
+  <!-- Нагрузка -->
+  <section id="load" class="card fade-in">
+    <h2>Генератор нагрузки</h2>
+    <p class="muted">Будет спамить <code>GET /api/todos</code> каждые 200 мс и <code>POST /api/todos</code> каждые 5 с — смотри в метриках рост RPS и latency.</p>
+    <div class="row">
+      <button id="btnLoadStart">Старт нагрузки</button>
+      <button id="btnLoadStop" class="danger" disabled>Стоп</button>
+    </div>
+    <pre id="loadBox" class="panel"></pre>
+  </section>
+
+  <!-- Ошибки -->
+  <section id="errors" class="card fade-in">
+    <h2>Тест ошибок</h2>
+    <p class="muted">Кнопка ниже дёргает <code>GET /api/error</code>, который должен вернуть 500 — наблюдай error rate.</p>
+    <div class="row">
+      <button id="btnError">Сгенерировать 500</button>
+    </div>
+    <pre id="errorBox" class="panel"></pre>
+  </section>
+</main>
+
+<footer class="footer">© Учебный стенд для Prometheus/Grafana</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

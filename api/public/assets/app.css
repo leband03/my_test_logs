@@ -1,0 +1,35 @@
+:root{
+  --bg:#0f172a; --fg:#e2e8f0; --muted:#94a3b8;
+  --card:#111827; --line:#1f2937; --acc:#60a5fa; --danger:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui}
+a{color:var(--fg);text-decoration:none;margin-right:12px}
+code{background:#0b1220;padding:1px 6px;border-radius:6px}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#0b1220;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.brand{font-weight:700}
+.container{max-width:1100px;margin:18px auto;padding:0 16px}
+
+.card{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line);box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:80px;white-space:pre-wrap}
+
+input{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:var(--fg);min-width:260px}
+button{background:var(--acc);color:#0b1220;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;transition:transform .08s ease}
+button:active{transform:translateY(1px)}
+button.danger{background:var(--danger);color:white}
+.muted{color:var(--muted)}
+
+.footer{max-width:1100px;margin:24px auto 40px;opacity:.7;padding:0 16px}
+
+/* Анимации появления */
+.fade-in{opacity:0;transform:translateY(6px);animation:rise .5s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Небольшие состояния */
+.good{color:#34d399}
+.bad{color:#f87171}
+.note{color:#fbbf24}
